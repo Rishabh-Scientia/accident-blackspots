@@ -1,6 +1,6 @@
 # Which accident blackspots should Pennsylvania fix first?
 
-*Utkarsh · December 2026*
+*Rishabh Yadav · December 2026*
 
 Case 3 of the AI/ML case study. This project ranks road locations in one US state by how many
 accidents they have **beyond what a similar site would normally have**, using the Empirical Bayes
