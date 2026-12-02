@@ -1,0 +1,9 @@
+list,top_n,accidents_2020_21,severity_weighted_2020_21,past_per_year,future_per_year,future_vs_past
+EB excess (ours),50,1658,3067.0,1379.8,829.0,0.601
+EB total,50,1587,2726.0,1419.0,793.5,0.559
+Raw count 2016-19,50,1660,2882.0,1438.8,830.0,0.577
+Raw count 2019 only,50,2643,4868.0,963.2,1321.5,1.372
+"EB excess, stable sites",50,1718,3078.0,1325.5,859.0,0.648
+"Raw count 2016-19, stable sites",50,1843,3142.0,1355.0,921.5,0.68
+"EB excess, no severity",50,1648,2880.0,1431.5,824.0,0.576
+Raw count 2016-19 x severity,50,1683,3153.0,1357.5,841.5,0.62

@@ -1,0 +1,2132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_253ab5096a69236fcf2e646151c2abb7 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    <div style='position:fixed;bottom:20px;left:20px;z-index:999;background:white;padding:8px;border:1px solid #999;font-size:13px'><span style='color:#257de0'>&#9679;</span> EB top 50 (ours)<br><span style='color:#f47230'>&#9675;</span> only in raw-count top 50</div>
+    
+            <div class="folium-map" id="map_253ab5096a69236fcf2e646151c2abb7" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_253ab5096a69236fcf2e646151c2abb7 = L.map(
+                "map_253ab5096a69236fcf2e646151c2abb7",
+                {
+                    center: [40.9, -77.6],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 7,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_a69c83b179488c9666a3bc9b90117b2f = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_a69c83b179488c9666a3bc9b90117b2f.addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+            var circle_marker_fc07c7d9d945f88e6fd665c403fa2ce0 = L.circleMarker(
+                [40.427105, -79.891563],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_dee2767ca582ae87cb6ecf63754b876b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b8b61635a1be158279130c36c5cd92ab = $(`<div id="html_b8b61635a1be158279130c36c5cd92ab" style="width: 100.0%; height: 100.0%;"><b>EB rank 1</b> (intersection)<br>I-376 E, Pittsburgh<br>observed 63.5/yr, expected 2.6/yr<br>EB 55.8/yr, weighted excess 78.2<br>2020-21 accidents: 109</div>`)[0];
+                popup_dee2767ca582ae87cb6ecf63754b876b.setContent(html_b8b61635a1be158279130c36c5cd92ab);
+            
+        
+
+        circle_marker_fc07c7d9d945f88e6fd665c403fa2ce0.bindPopup(popup_dee2767ca582ae87cb6ecf63754b876b)
+        ;
+
+        
+    
+    
+            circle_marker_fc07c7d9d945f88e6fd665c403fa2ce0.bindTooltip(
+                `<div>
+                     #1 I-376 E
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_009839f6afabcc24d9e07a64f6558575 = L.circleMarker(
+                [40.065033, -75.321533],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_fc0c492792e17cc84cf308ed462c154b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4abf0e1db1af19c84232af8153b79df7 = $(`<div id="html_4abf0e1db1af19c84232af8153b79df7" style="width: 100.0%; height: 100.0%;"><b>EB rank 2</b> (segment)<br>Schuylkill Expy W, Conshohocken<br>observed 57.0/yr, expected 2.3/yr<br>EB 49.4/yr, weighted excess 67.0<br>2020-21 accidents: 145</div>`)[0];
+                popup_fc0c492792e17cc84cf308ed462c154b.setContent(html_4abf0e1db1af19c84232af8153b79df7);
+            
+        
+
+        circle_marker_009839f6afabcc24d9e07a64f6558575.bindPopup(popup_fc0c492792e17cc84cf308ed462c154b)
+        ;
+
+        
+    
+    
+            circle_marker_009839f6afabcc24d9e07a64f6558575.bindTooltip(
+                `<div>
+                     #2 Schuylkill Expy W
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8da4358b2b312bf9a0c93cd9757d9a8b = L.circleMarker(
+                [39.98222, -75.1008],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_0df609a2e9d289950a1a0a935bdda59f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_aaa7be0333262bc1013b6abf1c75350d = $(`<div id="html_aaa7be0333262bc1013b6abf1c75350d" style="width: 100.0%; height: 100.0%;"><b>EB rank 3</b> (intersection)<br>I-95 S, Philadelphia<br>observed 53.2/yr, expected 5.6/yr<br>EB 50.3/yr, weighted excess 64.4<br>2020-21 accidents: 126</div>`)[0];
+                popup_0df609a2e9d289950a1a0a935bdda59f.setContent(html_aaa7be0333262bc1013b6abf1c75350d);
+            
+        
+
+        circle_marker_8da4358b2b312bf9a0c93cd9757d9a8b.bindPopup(popup_0df609a2e9d289950a1a0a935bdda59f)
+        ;
+
+        
+    
+    
+            circle_marker_8da4358b2b312bf9a0c93cd9757d9a8b.bindTooltip(
+                `<div>
+                     #3 I-95 S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_82beddf739d767b6b76d4a995614c3df = L.circleMarker(
+                [40.04744, -74.99994699999998],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_e4359a86886b557a5172bf4753886d71 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fdb092d0c7ff2b27d2ff5e7ddd4ee218 = $(`<div id="html_fdb092d0c7ff2b27d2ff5e7ddd4ee218" style="width: 100.0%; height: 100.0%;"><b>EB rank 4</b> (segment)<br>I-95 N, Philadelphia<br>observed 51.8/yr, expected 2.5/yr<br>EB 45.4/yr, weighted excess 61.5<br>2020-21 accidents: 141</div>`)[0];
+                popup_e4359a86886b557a5172bf4753886d71.setContent(html_fdb092d0c7ff2b27d2ff5e7ddd4ee218);
+            
+        
+
+        circle_marker_82beddf739d767b6b76d4a995614c3df.bindPopup(popup_e4359a86886b557a5172bf4753886d71)
+        ;
+
+        
+    
+    
+            circle_marker_82beddf739d767b6b76d4a995614c3df.bindTooltip(
+                `<div>
+                     #4 I-95 N
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c58701c66923f39a1e73bc519f5ba86e = L.circleMarker(
+                [40.42865, -79.93124399999998],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_bba6d0a89550415e1e24009ebdc07390 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_25cfdf87b921addaf151eb7fdbcaa9bc = $(`<div id="html_25cfdf87b921addaf151eb7fdbcaa9bc" style="width: 100.0%; height: 100.0%;"><b>EB rank 5</b> (intersection)<br>I-376 E, Pittsburgh<br>observed 41.2/yr, expected 3.3/yr<br>EB 37.4/yr, weighted excess 53.8<br>2020-21 accidents: 120</div>`)[0];
+                popup_bba6d0a89550415e1e24009ebdc07390.setContent(html_25cfdf87b921addaf151eb7fdbcaa9bc);
+            
+        
+
+        circle_marker_c58701c66923f39a1e73bc519f5ba86e.bindPopup(popup_bba6d0a89550415e1e24009ebdc07390)
+        ;
+
+        
+    
+    
+            circle_marker_c58701c66923f39a1e73bc519f5ba86e.bindTooltip(
+                `<div>
+                     #5 I-376 E
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fbd7c6039eb79534647fbe7425a5f423 = L.circleMarker(
+                [40.025295, -75.228973],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_27fa97ed410d4db8cc7879a260a1c173 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9e424c985aa2afbb4bb6411bfc459d75 = $(`<div id="html_9e424c985aa2afbb4bb6411bfc459d75" style="width: 100.0%; height: 100.0%;"><b>EB rank 6</b> (intersection)<br>I-76 E, Bala Cynwyd<br>observed 41.8/yr, expected 6.7/yr<br>EB 39.9/yr, weighted excess 46.9<br>2020-21 accidents: 116</div>`)[0];
+                popup_27fa97ed410d4db8cc7879a260a1c173.setContent(html_9e424c985aa2afbb4bb6411bfc459d75);
+            
+        
+
+        circle_marker_fbd7c6039eb79534647fbe7425a5f423.bindPopup(popup_27fa97ed410d4db8cc7879a260a1c173)
+        ;
+
+        
+    
+    
+            circle_marker_fbd7c6039eb79534647fbe7425a5f423.bindTooltip(
+                `<div>
+                     #6 I-76 E
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7efe43de49ef85639674d18b3a81d4de = L.circleMarker(
+                [40.421089, -80.04634899999998],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_f41c41fc2c87aaf4ee2a5805e12c206e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b5f3847681b657c0e53d77e63fdfcb78 = $(`<div id="html_b5f3847681b657c0e53d77e63fdfcb78" style="width: 100.0%; height: 100.0%;"><b>EB rank 7</b> (intersection)<br>Greentree Rd, Pittsburgh<br>observed 41.0/yr, expected 1.1/yr<br>EB 31.2/yr, weighted excess 42.8<br>2020-21 accidents: 52</div>`)[0];
+                popup_f41c41fc2c87aaf4ee2a5805e12c206e.setContent(html_b5f3847681b657c0e53d77e63fdfcb78);
+            
+        
+
+        circle_marker_7efe43de49ef85639674d18b3a81d4de.bindPopup(popup_f41c41fc2c87aaf4ee2a5805e12c206e)
+        ;
+
+        
+    
+    
+            circle_marker_7efe43de49ef85639674d18b3a81d4de.bindTooltip(
+                `<div>
+                     #7 Greentree Rd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7a240763dc0b5e39a9b1c28503f8fbcb = L.circleMarker(
+                [40.023178, -75.035263],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_2b0c2fdbf2f0a64945c939f4fb018659 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d72d7162f466a32c77fd2d90810638e4 = $(`<div id="html_d72d7162f466a32c77fd2d90810638e4" style="width: 100.0%; height: 100.0%;"><b>EB rank 8</b> (intersection)<br>The Officers O'Hanlon and Lorenzo Memorial Hwy, Philadelphia<br>observed 32.8/yr, expected 3.5/yr<br>EB 30.0/yr, weighted excess 37.0<br>2020-21 accidents: 32<br><i>flag: unstable reporting</i></div>`)[0];
+                popup_2b0c2fdbf2f0a64945c939f4fb018659.setContent(html_d72d7162f466a32c77fd2d90810638e4);
+            
+        
+
+        circle_marker_7a240763dc0b5e39a9b1c28503f8fbcb.bindPopup(popup_2b0c2fdbf2f0a64945c939f4fb018659)
+        ;
+
+        
+    
+    
+            circle_marker_7a240763dc0b5e39a9b1c28503f8fbcb.bindTooltip(
+                `<div>
+                     #8 The Officers O'Hanlon and Lorenzo Memorial Hwy
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a92c201bc55b3d52dac705a35acf948c = L.circleMarker(
+                [39.899265, -75.174828],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_b2acc38f074287f79a3859e081279c66 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4cb104394ed241d61ec6610d3ebdea5a = $(`<div id="html_4cb104394ed241d61ec6610d3ebdea5a" style="width: 100.0%; height: 100.0%;"><b>EB rank 9</b> (intersection)<br>I-95 S, Philadelphia<br>observed 32.5/yr, expected 2.0/yr<br>EB 27.7/yr, weighted excess 35.8<br>2020-21 accidents: 120</div>`)[0];
+                popup_b2acc38f074287f79a3859e081279c66.setContent(html_4cb104394ed241d61ec6610d3ebdea5a);
+            
+        
+
+        circle_marker_a92c201bc55b3d52dac705a35acf948c.bindPopup(popup_b2acc38f074287f79a3859e081279c66)
+        ;
+
+        
+    
+    
+            circle_marker_a92c201bc55b3d52dac705a35acf948c.bindTooltip(
+                `<div>
+                     #9 I-95 S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_92125e4282929311541640cea8ffb8c7 = L.circleMarker(
+                [39.947567, -75.187798],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_6b1b19730dc23cb8f04b730b72ea912f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_85cfacdb63ff98ee810c63e886db2457 = $(`<div id="html_85cfacdb63ff98ee810c63e886db2457" style="width: 100.0%; height: 100.0%;"><b>EB rank 10</b> (intersection)<br>I-76 E, Philadelphia<br>observed 31.0/yr, expected 5.1/yr<br>EB 29.2/yr, weighted excess 35.0<br>2020-21 accidents: 45</div>`)[0];
+                popup_6b1b19730dc23cb8f04b730b72ea912f.setContent(html_85cfacdb63ff98ee810c63e886db2457);
+            
+        
+
+        circle_marker_92125e4282929311541640cea8ffb8c7.bindPopup(popup_6b1b19730dc23cb8f04b730b72ea912f)
+        ;
+
+        
+    
+    
+            circle_marker_92125e4282929311541640cea8ffb8c7.bindTooltip(
+                `<div>
+                     #10 I-76 E
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d30a3d85e2aa349aba3a4e8001546134 = L.circleMarker(
+                [39.86747, -75.343559],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_f850080b03b28133e3b36ecbb320aefc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_67a177518539cad7b4072eab18b17247 = $(`<div id="html_67a177518539cad7b4072eab18b17247" style="width: 100.0%; height: 100.0%;"><b>EB rank 11</b> (segment)<br>I-95 N, Woodlyn<br>observed 31.5/yr, expected 1.6/yr<br>EB 25.9/yr, weighted excess 34.6<br>2020-21 accidents: 39</div>`)[0];
+                popup_f850080b03b28133e3b36ecbb320aefc.setContent(html_67a177518539cad7b4072eab18b17247);
+            
+        
+
+        circle_marker_d30a3d85e2aa349aba3a4e8001546134.bindPopup(popup_f850080b03b28133e3b36ecbb320aefc)
+        ;
+
+        
+    
+    
+            circle_marker_d30a3d85e2aa349aba3a4e8001546134.bindTooltip(
+                `<div>
+                     #11 I-95 N
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b2219f4b6f44f4cd63339a34d7cd442a = L.circleMarker(
+                [39.959583, -75.175446],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_ad9a5bda972eaea69aaa71c11e3b4b7d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ab58ffe0e39ef629f49cad8125d5f2a6 = $(`<div id="html_ab58ffe0e39ef629f49cad8125d5f2a6" style="width: 100.0%; height: 100.0%;"><b>EB rank 12</b> (intersection)<br>N 22nd St, Philadelphia<br>observed 29.5/yr, expected 2.3/yr<br>EB 25.8/yr, weighted excess 33.4<br>2020-21 accidents: 88</div>`)[0];
+                popup_ad9a5bda972eaea69aaa71c11e3b4b7d.setContent(html_ab58ffe0e39ef629f49cad8125d5f2a6);
+            
+        
+
+        circle_marker_b2219f4b6f44f4cd63339a34d7cd442a.bindPopup(popup_ad9a5bda972eaea69aaa71c11e3b4b7d)
+        ;
+
+        
+    
+    
+            circle_marker_b2219f4b6f44f4cd63339a34d7cd442a.bindTooltip(
+                `<div>
+                     #12 N 22nd St
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c820ec4b1ef1ca36694a38489924f4e8 = L.circleMarker(
+                [39.96002, -75.17975],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_e114a0d6be4ea0ed4d1f1bc27968e189 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_afdc1604e1fc55177899e06865e58a90 = $(`<div id="html_afdc1604e1fc55177899e06865e58a90" style="width: 100.0%; height: 100.0%;"><b>EB rank 13</b> (segment)<br>US-30 E, Philadelphia<br>observed 29.0/yr, expected 2.5/yr<br>EB 25.5/yr, weighted excess 33.3<br>2020-21 accidents: 0<br><i>flag: unstable reporting</i></div>`)[0];
+                popup_e114a0d6be4ea0ed4d1f1bc27968e189.setContent(html_afdc1604e1fc55177899e06865e58a90);
+            
+        
+
+        circle_marker_c820ec4b1ef1ca36694a38489924f4e8.bindPopup(popup_e114a0d6be4ea0ed4d1f1bc27968e189)
+        ;
+
+        
+    
+    
+            circle_marker_c820ec4b1ef1ca36694a38489924f4e8.bindTooltip(
+                `<div>
+                     #13 US-30 E
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4645919b6bc9c694e518b61d41d82054 = L.circleMarker(
+                [39.986721, -75.20787800000002],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_8b6296415af9df98e858db90c67e2b46 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_74ed68d38e7a449b26e7876643109260 = $(`<div id="html_74ed68d38e7a449b26e7876643109260" style="width: 100.0%; height: 100.0%;"><b>EB rank 14</b> (intersection)<br>Schuylkill Expy W, Philadelphia<br>observed 31.0/yr, expected 7.3/yr<br>EB 29.9/yr, weighted excess 32.5<br>2020-21 accidents: 128</div>`)[0];
+                popup_8b6296415af9df98e858db90c67e2b46.setContent(html_74ed68d38e7a449b26e7876643109260);
+            
+        
+
+        circle_marker_4645919b6bc9c694e518b61d41d82054.bindPopup(popup_8b6296415af9df98e858db90c67e2b46)
+        ;
+
+        
+    
+    
+            circle_marker_4645919b6bc9c694e518b61d41d82054.bindTooltip(
+                `<div>
+                     #14 Schuylkill Expy W
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dfffffc6d9c0077acad224fda47c1c94 = L.circleMarker(
+                [39.975193, -75.194565],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_56be7b2bcbb50e470289486bc0b80973 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3a0fc69632dd9b53fd89aba33836751d = $(`<div id="html_3a0fc69632dd9b53fd89aba33836751d" style="width: 100.0%; height: 100.0%;"><b>EB rank 15</b> (intersection)<br>I-76 E, Philadelphia<br>observed 27.0/yr, expected 2.2/yr<br>EB 23.4/yr, weighted excess 30.9<br>2020-21 accidents: 13<br><i>flag: unstable reporting</i></div>`)[0];
+                popup_56be7b2bcbb50e470289486bc0b80973.setContent(html_3a0fc69632dd9b53fd89aba33836751d);
+            
+        
+
+        circle_marker_dfffffc6d9c0077acad224fda47c1c94.bindPopup(popup_56be7b2bcbb50e470289486bc0b80973)
+        ;
+
+        
+    
+    
+            circle_marker_dfffffc6d9c0077acad224fda47c1c94.bindTooltip(
+                `<div>
+                     #15 I-76 E
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f714e945b89e87272780c18ba9005248 = L.circleMarker(
+                [39.847031, -75.387505],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_da8549055d27d1c48462da7325546e8d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_75ecf21e8a34b4badb3d562ad323fd52 = $(`<div id="html_75ecf21e8a34b4badb3d562ad323fd52" style="width: 100.0%; height: 100.0%;"><b>EB rank 16</b> (segment)<br>I-95 N, Chester<br>observed 28.2/yr, expected 1.6/yr<br>EB 23.2/yr, weighted excess 30.8<br>2020-21 accidents: 49</div>`)[0];
+                popup_da8549055d27d1c48462da7325546e8d.setContent(html_75ecf21e8a34b4badb3d562ad323fd52);
+            
+        
+
+        circle_marker_f714e945b89e87272780c18ba9005248.bindPopup(popup_da8549055d27d1c48462da7325546e8d)
+        ;
+
+        
+    
+    
+            circle_marker_f714e945b89e87272780c18ba9005248.bindTooltip(
+                `<div>
+                     #16 I-95 N
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_13f34ebc0e6de9dc1ec99c6857ce0cd7 = L.circleMarker(
+                [40.412575, -80.078827],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_395279308009b32e81a0f2432270a7b4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_657c1defb851ea96c7430427415a69b8 = $(`<div id="html_657c1defb851ea96c7430427415a69b8" style="width: 100.0%; height: 100.0%;"><b>EB rank 17</b> (intersection)<br>US-30 E, Carnegie<br>observed 26.8/yr, expected 2.7/yr<br>EB 23.8/yr, weighted excess 28.7<br>2020-21 accidents: 44</div>`)[0];
+                popup_395279308009b32e81a0f2432270a7b4.setContent(html_657c1defb851ea96c7430427415a69b8);
+            
+        
+
+        circle_marker_13f34ebc0e6de9dc1ec99c6857ce0cd7.bindPopup(popup_395279308009b32e81a0f2432270a7b4)
+        ;
+
+        
+    
+    
+            circle_marker_13f34ebc0e6de9dc1ec99c6857ce0cd7.bindTooltip(
+                `<div>
+                     #17 US-30 E
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7c7f12ab31cb70585c52f4de1ac672b2 = L.circleMarker(
+                [40.070503, -74.959854],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_a1f1a7122058f2455517e5e47fc54025 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c4f1360fd0b8b1acdb170b7101e6395f = $(`<div id="html_c4f1360fd0b8b1acdb170b7101e6395f" style="width: 100.0%; height: 100.0%;"><b>EB rank 18</b> (segment)<br>I-95 N, Bensalem<br>observed 27.2/yr, expected 1.4/yr<br>EB 21.8/yr, weighted excess 28.6<br>2020-21 accidents: 12</div>`)[0];
+                popup_a1f1a7122058f2455517e5e47fc54025.setContent(html_c4f1360fd0b8b1acdb170b7101e6395f);
+            
+        
+
+        circle_marker_7c7f12ab31cb70585c52f4de1ac672b2.bindPopup(popup_a1f1a7122058f2455517e5e47fc54025)
+        ;
+
+        
+    
+    
+            circle_marker_7c7f12ab31cb70585c52f4de1ac672b2.bindTooltip(
+                `<div>
+                     #18 I-95 N
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_04a76b7c379316daeee35f588d5dd307 = L.circleMarker(
+                [40.066521, -75.31255300000002],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_d0c3d573d519c7bffa2a0cb878642112 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_060b675bf0f65a9680eabbc06525ee7a = $(`<div id="html_060b675bf0f65a9680eabbc06525ee7a" style="width: 100.0%; height: 100.0%;"><b>EB rank 19</b> (segment)<br>I-76 E, Conshohocken<br>observed 24.8/yr, expected 2.3/yr<br>EB 21.6/yr, weighted excess 27.5<br>2020-21 accidents: 88</div>`)[0];
+                popup_d0c3d573d519c7bffa2a0cb878642112.setContent(html_060b675bf0f65a9680eabbc06525ee7a);
+            
+        
+
+        circle_marker_04a76b7c379316daeee35f588d5dd307.bindPopup(popup_d0c3d573d519c7bffa2a0cb878642112)
+        ;
+
+        
+    
+    
+            circle_marker_04a76b7c379316daeee35f588d5dd307.bindTooltip(
+                `<div>
+                     #19 I-76 E
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5283ef1bc89ad4e935709073c64e55f4 = L.circleMarker(
+                [39.97171, -75.12339],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_70540e387920183cda8017c3609828d8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_319820c747035ceebf7d941d55db9dbb = $(`<div id="html_319820c747035ceebf7d941d55db9dbb" style="width: 100.0%; height: 100.0%;"><b>EB rank 20</b> (segment)<br>Aramingo Ave, Philadelphia<br>observed 29.5/yr, expected 0.8/yr<br>EB 20.5/yr, weighted excess 27.1<br>2020-21 accidents: 2<br><i>flag: unstable reporting</i></div>`)[0];
+                popup_70540e387920183cda8017c3609828d8.setContent(html_319820c747035ceebf7d941d55db9dbb);
+            
+        
+
+        circle_marker_5283ef1bc89ad4e935709073c64e55f4.bindPopup(popup_70540e387920183cda8017c3609828d8)
+        ;
+
+        
+    
+    
+            circle_marker_5283ef1bc89ad4e935709073c64e55f4.bindTooltip(
+                `<div>
+                     #20 Aramingo Ave
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a803bef919d21460af0e0419a5084506 = L.circleMarker(
+                [39.943527, -75.192619],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_f776617e0531bd2e143e0dbddbf28139 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c13dfa0625552445b2fbaa4a7709cbd4 = $(`<div id="html_c13dfa0625552445b2fbaa4a7709cbd4" style="width: 100.0%; height: 100.0%;"><b>EB rank 21</b> (intersection)<br>I-76 E, Philadelphia<br>observed 25.2/yr, expected 6.4/yr<br>EB 24.2/yr, weighted excess 25.0<br>2020-21 accidents: 36</div>`)[0];
+                popup_f776617e0531bd2e143e0dbddbf28139.setContent(html_c13dfa0625552445b2fbaa4a7709cbd4);
+            
+        
+
+        circle_marker_a803bef919d21460af0e0419a5084506.bindPopup(popup_f776617e0531bd2e143e0dbddbf28139)
+        ;
+
+        
+    
+    
+            circle_marker_a803bef919d21460af0e0419a5084506.bindTooltip(
+                `<div>
+                     #21 I-76 E
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_950e5399b0443aad0d568d5f6388c40d = L.circleMarker(
+                [40.423782, -80.106041],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_0caa997a0a090df7fab4e1186a868f26 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ec38cff9efffa07f71ddc17ac440acb8 = $(`<div id="html_ec38cff9efffa07f71ddc17ac440acb8" style="width: 100.0%; height: 100.0%;"><b>EB rank 22</b> (intersection)<br>I-79 N, Carnegie<br>observed 23.5/yr, expected 3.4/yr<br>EB 21.5/yr, weighted excess 24.8<br>2020-21 accidents: 32</div>`)[0];
+                popup_0caa997a0a090df7fab4e1186a868f26.setContent(html_ec38cff9efffa07f71ddc17ac440acb8);
+            
+        
+
+        circle_marker_950e5399b0443aad0d568d5f6388c40d.bindPopup(popup_0caa997a0a090df7fab4e1186a868f26)
+        ;
+
+        
+    
+    
+            circle_marker_950e5399b0443aad0d568d5f6388c40d.bindTooltip(
+                `<div>
+                     #22 I-79 N
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_036909ce4850db91dc3ded7aa76c116d = L.circleMarker(
+                [39.957241, -75.142136],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_02fdd8c4c9e8d01ecf8625a653fcc29a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_501a6c9225a7aae8d0b2c0e534bdbd3e = $(`<div id="html_501a6c9225a7aae8d0b2c0e534bdbd3e" style="width: 100.0%; height: 100.0%;"><b>EB rank 23</b> (intersection)<br>Callowhill St, Philadelphia<br>observed 24.2/yr, expected 6.9/yr<br>EB 23.4/yr, weighted excess 23.5<br>2020-21 accidents: 4<br><i>flag: unstable reporting</i></div>`)[0];
+                popup_02fdd8c4c9e8d01ecf8625a653fcc29a.setContent(html_501a6c9225a7aae8d0b2c0e534bdbd3e);
+            
+        
+
+        circle_marker_036909ce4850db91dc3ded7aa76c116d.bindPopup(popup_02fdd8c4c9e8d01ecf8625a653fcc29a)
+        ;
+
+        
+    
+    
+            circle_marker_036909ce4850db91dc3ded7aa76c116d.bindTooltip(
+                `<div>
+                     #23 Callowhill St
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_488af182af424347fc89a93a8ec3157f = L.circleMarker(
+                [40.110916, -74.890984],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_16a6bfa07bbb5f72e9c4d21ac1954869 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e8f2fd2e59f4d98407b2c071f0cf6069 = $(`<div id="html_e8f2fd2e59f4d98407b2c071f0cf6069" style="width: 100.0%; height: 100.0%;"><b>EB rank 24</b> (segment)<br>I-95 N, Bristol<br>observed 21.5/yr, expected 1.4/yr<br>EB 17.2/yr, weighted excess 23.3<br>2020-21 accidents: 14<br><i>flag: unstable reporting</i></div>`)[0];
+                popup_16a6bfa07bbb5f72e9c4d21ac1954869.setContent(html_e8f2fd2e59f4d98407b2c071f0cf6069);
+            
+        
+
+        circle_marker_488af182af424347fc89a93a8ec3157f.bindPopup(popup_16a6bfa07bbb5f72e9c4d21ac1954869)
+        ;
+
+        
+    
+    
+            circle_marker_488af182af424347fc89a93a8ec3157f.bindTooltip(
+                `<div>
+                     #24 I-95 N
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9d3722938a19bb7a5c4e9c911b7616f0 = L.circleMarker(
+                [40.090782, -75.408516],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_0ad77b80372990ec9c481eb48aaeb1b5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dbd392f18d82c5b4dcff5079893afca9 = $(`<div id="html_dbd392f18d82c5b4dcff5079893afca9" style="width: 100.0%; height: 100.0%;"><b>EB rank 25</b> (segment)<br>I-76 W, King of Prussia<br>observed 19.8/yr, expected 2.3/yr<br>EB 17.3/yr, weighted excess 22.4<br>2020-21 accidents: 43</div>`)[0];
+                popup_0ad77b80372990ec9c481eb48aaeb1b5.setContent(html_dbd392f18d82c5b4dcff5079893afca9);
+            
+        
+
+        circle_marker_9d3722938a19bb7a5c4e9c911b7616f0.bindPopup(popup_0ad77b80372990ec9c481eb48aaeb1b5)
+        ;
+
+        
+    
+    
+            circle_marker_9d3722938a19bb7a5c4e9c911b7616f0.bindTooltip(
+                `<div>
+                     #25 I-76 W
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a0c7da268f6bf21b1adea9122d0932eb = L.circleMarker(
+                [40.050125, -78.514557],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_3ba0f3a5ab3af8360b4683fe73b7154e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_caeccb5c0783f0d0be98660d4fa7c5e6 = $(`<div id="html_caeccb5c0783f0d0be98660d4fa7c5e6" style="width: 100.0%; height: 100.0%;"><b>EB rank 26</b> (segment)<br>I-70 E, Bedford<br>observed 21.8/yr, expected 1.0/yr<br>EB 16.0/yr, weighted excess 22.4<br>2020-21 accidents: 53</div>`)[0];
+                popup_3ba0f3a5ab3af8360b4683fe73b7154e.setContent(html_caeccb5c0783f0d0be98660d4fa7c5e6);
+            
+        
+
+        circle_marker_a0c7da268f6bf21b1adea9122d0932eb.bindPopup(popup_3ba0f3a5ab3af8360b4683fe73b7154e)
+        ;
+
+        
+    
+    
+            circle_marker_a0c7da268f6bf21b1adea9122d0932eb.bindTooltip(
+                `<div>
+                     #26 I-70 E
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_779e193bee7f603051c87c35b2791736 = L.circleMarker(
+                [40.083363, -74.9347],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_db56bb29f5ba3153116178960d38417f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_962dacbcfc4c230d89bb8b94a2042422 = $(`<div id="html_962dacbcfc4c230d89bb8b94a2042422" style="width: 100.0%; height: 100.0%;"><b>EB rank 27</b> (intersection)<br>Street Rd, Bensalem<br>observed 21.2/yr, expected 1.3/yr<br>EB 16.9/yr, weighted excess 21.9<br>2020-21 accidents: 59</div>`)[0];
+                popup_db56bb29f5ba3153116178960d38417f.setContent(html_962dacbcfc4c230d89bb8b94a2042422);
+            
+        
+
+        circle_marker_779e193bee7f603051c87c35b2791736.bindPopup(popup_db56bb29f5ba3153116178960d38417f)
+        ;
+
+        
+    
+    
+            circle_marker_779e193bee7f603051c87c35b2791736.bindTooltip(
+                `<div>
+                     #27 Street Rd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_81990f0d2af1b5595d9cca8cb219bd01 = L.circleMarker(
+                [39.973122, -76.693466],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_bfd190f75af17c03eb5cdccaad775d5b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bfe8bd9eb0a717845cfc573454d47090 = $(`<div id="html_bfe8bd9eb0a717845cfc573454d47090" style="width: 100.0%; height: 100.0%;"><b>EB rank 28</b> (intersection)<br>E Market St, York<br>observed 23.8/yr, expected 1.6/yr<br>EB 19.5/yr, weighted excess 21.3<br>2020-21 accidents: 62</div>`)[0];
+                popup_bfd190f75af17c03eb5cdccaad775d5b.setContent(html_bfe8bd9eb0a717845cfc573454d47090);
+            
+        
+
+        circle_marker_81990f0d2af1b5595d9cca8cb219bd01.bindPopup(popup_bfd190f75af17c03eb5cdccaad775d5b)
+        ;
+
+        
+    
+    
+            circle_marker_81990f0d2af1b5595d9cca8cb219bd01.bindTooltip(
+                `<div>
+                     #28 E Market St
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8632a9772f71ba6b56ffe3d205c98d76 = L.circleMarker(
+                [40.238499, -76.894264],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_b7964e30932c09664c34e1a1b310533c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_680f95858ad8d13f06085a131ffc602a = $(`<div id="html_680f95858ad8d13f06085a131ffc602a" style="width: 100.0%; height: 100.0%;"><b>EB rank 29</b> (segment)<br>I-83 N, Lemoyne<br>observed 27.0/yr, expected 1.0/yr<br>EB 19.8/yr, weighted excess 21.2<br>2020-21 accidents: 66</div>`)[0];
+                popup_b7964e30932c09664c34e1a1b310533c.setContent(html_680f95858ad8d13f06085a131ffc602a);
+            
+        
+
+        circle_marker_8632a9772f71ba6b56ffe3d205c98d76.bindPopup(popup_b7964e30932c09664c34e1a1b310533c)
+        ;
+
+        
+    
+    
+            circle_marker_8632a9772f71ba6b56ffe3d205c98d76.bindTooltip(
+                `<div>
+                     #29 I-83 N
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9d60f694a1a516a3b4d0165346355d57 = L.circleMarker(
+                [40.251759, -75.346092],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_e61d464d081ef91c79f1d27923bb9628 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2a153232ba35048fcad4f5e5da335eb3 = $(`<div id="html_2a153232ba35048fcad4f5e5da335eb3" style="width: 100.0%; height: 100.0%;"><b>EB rank 30</b> (segment)<br>I-476 N, Harleysville<br>observed 19.5/yr, expected 2.3/yr<br>EB 17.1/yr, weighted excess 20.7<br>2020-21 accidents: 17</div>`)[0];
+                popup_e61d464d081ef91c79f1d27923bb9628.setContent(html_2a153232ba35048fcad4f5e5da335eb3);
+            
+        
+
+        circle_marker_9d60f694a1a516a3b4d0165346355d57.bindPopup(popup_e61d464d081ef91c79f1d27923bb9628)
+        ;
+
+        
+    
+    
+            circle_marker_9d60f694a1a516a3b4d0165346355d57.bindTooltip(
+                `<div>
+                     #30 I-476 N
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9649838e4b71ca0b390eb4ea5a2553af = L.circleMarker(
+                [39.870758, -75.301361],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_25d71051b053cbb8734f4050847b7efa = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_61e672664c1128c927ef0bdcf90b0d96 = $(`<div id="html_61e672664c1128c927ef0bdcf90b0d96" style="width: 100.0%; height: 100.0%;"><b>EB rank 31</b> (intersection)<br>Wanamaker Ave, Essington<br>observed 21.2/yr, expected 1.1/yr<br>EB 16.2/yr, weighted excess 20.5<br>2020-21 accidents: 53</div>`)[0];
+                popup_25d71051b053cbb8734f4050847b7efa.setContent(html_61e672664c1128c927ef0bdcf90b0d96);
+            
+        
+
+        circle_marker_9649838e4b71ca0b390eb4ea5a2553af.bindPopup(popup_25d71051b053cbb8734f4050847b7efa)
+        ;
+
+        
+    
+    
+            circle_marker_9649838e4b71ca0b390eb4ea5a2553af.bindTooltip(
+                `<div>
+                     #31 Wanamaker Ave
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6ad1ad18807ef5e414371f3bf7ff9421 = L.circleMarker(
+                [40.008911, -75.069038],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_ebb2fb82c6590d89695b3f43b434fdad = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8a0a2f3c4e38c47c4fce41f19b0e4019 = $(`<div id="html_8a0a2f3c4e38c47c4fce41f19b0e4019" style="width: 100.0%; height: 100.0%;"><b>EB rank 32</b> (intersection)<br>Bridge St, Philadelphia<br>observed 19.5/yr, expected 1.6/yr<br>EB 16.2/yr, weighted excess 20.4<br>2020-21 accidents: 18<br><i>flag: unstable reporting</i></div>`)[0];
+                popup_ebb2fb82c6590d89695b3f43b434fdad.setContent(html_8a0a2f3c4e38c47c4fce41f19b0e4019);
+            
+        
+
+        circle_marker_6ad1ad18807ef5e414371f3bf7ff9421.bindPopup(popup_ebb2fb82c6590d89695b3f43b434fdad)
+        ;
+
+        
+    
+    
+            circle_marker_6ad1ad18807ef5e414371f3bf7ff9421.bindTooltip(
+                `<div>
+                     #32 Bridge St
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_52fe9786fdee8c2659513f32f80d6a9a = L.circleMarker(
+                [40.430683, -80.026917],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_b340fc7832a3970acfc4217ca9b2bed9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d5f0461cfa18c2d9e20ff18b611c2eed = $(`<div id="html_d5f0461cfa18c2d9e20ff18b611c2eed" style="width: 100.0%; height: 100.0%;"><b>EB rank 33</b> (intersection)<br>Fort Pitt Tunnels, Pittsburgh<br>observed 23.0/yr, expected 0.8/yr<br>EB 16.2/yr, weighted excess 19.8<br>2020-21 accidents: 22</div>`)[0];
+                popup_b340fc7832a3970acfc4217ca9b2bed9.setContent(html_d5f0461cfa18c2d9e20ff18b611c2eed);
+            
+        
+
+        circle_marker_52fe9786fdee8c2659513f32f80d6a9a.bindPopup(popup_b340fc7832a3970acfc4217ca9b2bed9)
+        ;
+
+        
+    
+    
+            circle_marker_52fe9786fdee8c2659513f32f80d6a9a.bindTooltip(
+                `<div>
+                     #33 Fort Pitt Tunnels
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0523835b58e2b6a1b2a4a23d2e615019 = L.circleMarker(
+                [40.083771, -75.39516400000002],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_00abe6271abff2bb35c803b0ef9706b4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bee609c401fddbdfd3f6913ce9e91963 = $(`<div id="html_bee609c401fddbdfd3f6913ce9e91963" style="width: 100.0%; height: 100.0%;"><b>EB rank 34</b> (intersection)<br>Schuylkill Expy W, King of Prussia<br>observed 23.0/yr, expected 6.3/yr<br>EB 22.1/yr, weighted excess 19.7<br>2020-21 accidents: 9<br><i>flag: unstable reporting</i></div>`)[0];
+                popup_00abe6271abff2bb35c803b0ef9706b4.setContent(html_bee609c401fddbdfd3f6913ce9e91963);
+            
+        
+
+        circle_marker_0523835b58e2b6a1b2a4a23d2e615019.bindPopup(popup_00abe6271abff2bb35c803b0ef9706b4)
+        ;
+
+        
+    
+    
+            circle_marker_0523835b58e2b6a1b2a4a23d2e615019.bindTooltip(
+                `<div>
+                     #34 Schuylkill Expy W
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_471b3c955b8b09ff3b9dd9f60cbcaff0 = L.circleMarker(
+                [40.63074500000001, -75.470192],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_bf5da168a6bfc47ec2d10d94bc0afbd7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e16304a291f14270a40e07db57f0bf19 = $(`<div id="html_e16304a291f14270a40e07db57f0bf19" style="width: 100.0%; height: 100.0%;"><b>EB rank 35</b> (intersection)<br>US-22 E, Whitehall<br>observed 26.2/yr, expected 2.1/yr<br>EB 22.6/yr, weighted excess 19.4<br>2020-21 accidents: 59</div>`)[0];
+                popup_bf5da168a6bfc47ec2d10d94bc0afbd7.setContent(html_e16304a291f14270a40e07db57f0bf19);
+            
+        
+
+        circle_marker_471b3c955b8b09ff3b9dd9f60cbcaff0.bindPopup(popup_bf5da168a6bfc47ec2d10d94bc0afbd7)
+        ;
+
+        
+    
+    
+            circle_marker_471b3c955b8b09ff3b9dd9f60cbcaff0.bindTooltip(
+                `<div>
+                     #35 US-22 E
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b918f880e3b1b2e5720e46477a929162 = L.circleMarker(
+                [39.908672, -75.149452],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_ef4a916608eaab0241cc9e04f3263b6e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f0ecf0b8c200907c0a0fe60b093cb116 = $(`<div id="html_f0ecf0b8c200907c0a0fe60b093cb116" style="width: 100.0%; height: 100.0%;"><b>EB rank 36</b> (segment)<br>Walt Whitman Brg, Philadelphia<br>observed 20.0/yr, expected 0.8/yr<br>EB 14.0/yr, weighted excess 19.0<br>2020-21 accidents: 7<br><i>flag: unstable reporting</i></div>`)[0];
+                popup_ef4a916608eaab0241cc9e04f3263b6e.setContent(html_f0ecf0b8c200907c0a0fe60b093cb116);
+            
+        
+
+        circle_marker_b918f880e3b1b2e5720e46477a929162.bindPopup(popup_ef4a916608eaab0241cc9e04f3263b6e)
+        ;
+
+        
+    
+    
+            circle_marker_b918f880e3b1b2e5720e46477a929162.bindTooltip(
+                `<div>
+                     #36 Walt Whitman Brg
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4246045c983a68710b7ecc4e3db94962 = L.circleMarker(
+                [40.296753, -76.824783],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_0f47072f80ee66aee78d32df09e26d3a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d7462743d8f95d054686eee03656b6ce = $(`<div id="html_d7462743d8f95d054686eee03656b6ce" style="width: 100.0%; height: 100.0%;"><b>EB rank 37</b> (intersection)<br>Jonestown Rd, Harrisburg<br>observed 18.2/yr, expected 2.7/yr<br>EB 16.4/yr, weighted excess 19.0<br>2020-21 accidents: 30</div>`)[0];
+                popup_0f47072f80ee66aee78d32df09e26d3a.setContent(html_d7462743d8f95d054686eee03656b6ce);
+            
+        
+
+        circle_marker_4246045c983a68710b7ecc4e3db94962.bindPopup(popup_0f47072f80ee66aee78d32df09e26d3a)
+        ;
+
+        
+    
+    
+            circle_marker_4246045c983a68710b7ecc4e3db94962.bindTooltip(
+                `<div>
+                     #37 Jonestown Rd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_aa1811d1d36559bfc6e39bf997ceb328 = L.circleMarker(
+                [40.43921, -75.42711],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_24d9f3911e3985cfcbf456b5f1d6430e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_87ae27c0255e17efcd03cda836dc66e2 = $(`<div id="html_87ae27c0255e17efcd03cda836dc66e2" style="width: 100.0%; height: 100.0%;"><b>EB rank 38</b> (segment)<br>NE Extension Penn Tpke N, Quakertown<br>observed 17.2/yr, expected 1.4/yr<br>EB 13.9/yr, weighted excess 18.8<br>2020-21 accidents: 0<br><i>flag: unstable reporting</i></div>`)[0];
+                popup_24d9f3911e3985cfcbf456b5f1d6430e.setContent(html_87ae27c0255e17efcd03cda836dc66e2);
+            
+        
+
+        circle_marker_aa1811d1d36559bfc6e39bf997ceb328.bindPopup(popup_24d9f3911e3985cfcbf456b5f1d6430e)
+        ;
+
+        
+    
+    
+            circle_marker_aa1811d1d36559bfc6e39bf997ceb328.bindTooltip(
+                `<div>
+                     #38 NE Extension Penn Tpke N
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_69daee4d7cb8ad455dd8fcd560c50e4f = L.circleMarker(
+                [40.231785, -76.932404],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_90dfb538a01916564f742aa8e8072b05 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_68388406275de47682c8f22e43070504 = $(`<div id="html_68388406275de47682c8f22e43070504" style="width: 100.0%; height: 100.0%;"><b>EB rank 39</b> (intersection)<br>US-11 N, Camp Hill<br>observed 30.0/yr, expected 2.6/yr<br>EB 26.6/yr, weighted excess 18.7<br>2020-21 accidents: 32</div>`)[0];
+                popup_90dfb538a01916564f742aa8e8072b05.setContent(html_68388406275de47682c8f22e43070504);
+            
+        
+
+        circle_marker_69daee4d7cb8ad455dd8fcd560c50e4f.bindPopup(popup_90dfb538a01916564f742aa8e8072b05)
+        ;
+
+        
+    
+    
+            circle_marker_69daee4d7cb8ad455dd8fcd560c50e4f.bindTooltip(
+                `<div>
+                     #39 US-11 N
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e7d42f32d33ace2639735abd617eb015 = L.circleMarker(
+                [40.437798, -75.425926],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_b4f21083602565c54eba18799ecd401c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ae15de5ffd68a239a9f761b287d41272 = $(`<div id="html_ae15de5ffd68a239a9f761b287d41272" style="width: 100.0%; height: 100.0%;"><b>EB rank 40</b> (segment)<br>I-476 N, Quakertown<br>observed 17.8/yr, expected 1.4/yr<br>EB 14.3/yr, weighted excess 18.5<br>2020-21 accidents: 102<br><i>flag: unstable reporting</i></div>`)[0];
+                popup_b4f21083602565c54eba18799ecd401c.setContent(html_ae15de5ffd68a239a9f761b287d41272);
+            
+        
+
+        circle_marker_e7d42f32d33ace2639735abd617eb015.bindPopup(popup_b4f21083602565c54eba18799ecd401c)
+        ;
+
+        
+    
+    
+            circle_marker_e7d42f32d33ace2639735abd617eb015.bindTooltip(
+                `<div>
+                     #40 I-476 N
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cbd52d0e00866b9bb81cec3a1f3f9d39 = L.circleMarker(
+                [40.094692, -75.362854],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_f3cd26a43bbc9fc287d47d44ffdd2177 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6d7d97b79f582a0aada5a6a155dd5bd1 = $(`<div id="html_6d7d97b79f582a0aada5a6a155dd5bd1" style="width: 100.0%; height: 100.0%;"><b>EB rank 41</b> (intersection)<br>W Dekalb Pike, King Of Prussia<br>observed 30.2/yr, expected 2.3/yr<br>EB 26.3/yr, weighted excess 18.2<br>2020-21 accidents: 45</div>`)[0];
+                popup_f3cd26a43bbc9fc287d47d44ffdd2177.setContent(html_6d7d97b79f582a0aada5a6a155dd5bd1);
+            
+        
+
+        circle_marker_cbd52d0e00866b9bb81cec3a1f3f9d39.bindPopup(popup_f3cd26a43bbc9fc287d47d44ffdd2177)
+        ;
+
+        
+    
+    
+            circle_marker_cbd52d0e00866b9bb81cec3a1f3f9d39.bindTooltip(
+                `<div>
+                     #41 W Dekalb Pike
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_68b5c2dd8cd3d1ec32058e11e7f1609f = L.circleMarker(
+                [39.95826, -75.165337],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_6d2739aa13f22c9dc2bfa223efbce06b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b206eee411604b72d58d32dee1190537 = $(`<div id="html_b206eee411604b72d58d32dee1190537" style="width: 100.0%; height: 100.0%;"><b>EB rank 42</b> (intersection)<br>I-676 W, Philadelphia<br>observed 17.5/yr, expected 1.7/yr<br>EB 14.7/yr, weighted excess 18.0<br>2020-21 accidents: 16</div>`)[0];
+                popup_6d2739aa13f22c9dc2bfa223efbce06b.setContent(html_b206eee411604b72d58d32dee1190537);
+            
+        
+
+        circle_marker_68b5c2dd8cd3d1ec32058e11e7f1609f.bindPopup(popup_6d2739aa13f22c9dc2bfa223efbce06b)
+        ;
+
+        
+    
+    
+            circle_marker_68b5c2dd8cd3d1ec32058e11e7f1609f.bindTooltip(
+                `<div>
+                     #42 I-676 W
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d1da8d1af8e85ee5f7f26c5582ae9ba7 = L.circleMarker(
+                [40.011063, -75.208443],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_3badb0dbd847c925155999456fa1d1cf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_28d5a05a510aba992288a2b87040ac70 = $(`<div id="html_28d5a05a510aba992288a2b87040ac70" style="width: 100.0%; height: 100.0%;"><b>EB rank 43</b> (segment)<br>Schuylkill Expy W, Bala Cynwyd<br>observed 19.8/yr, expected 2.3/yr<br>EB 17.3/yr, weighted excess 17.9<br>2020-21 accidents: 18<br><i>flag: unstable reporting</i></div>`)[0];
+                popup_3badb0dbd847c925155999456fa1d1cf.setContent(html_28d5a05a510aba992288a2b87040ac70);
+            
+        
+
+        circle_marker_d1da8d1af8e85ee5f7f26c5582ae9ba7.bindPopup(popup_3badb0dbd847c925155999456fa1d1cf)
+        ;
+
+        
+    
+    
+            circle_marker_d1da8d1af8e85ee5f7f26c5582ae9ba7.bindTooltip(
+                `<div>
+                     #43 Schuylkill Expy W
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dca92726aa597b2e1e1f2a4b88fcf985 = L.circleMarker(
+                [40.251217, -76.872276],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_21bfbe07e89eaa25bf145aaaf6431618 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_33bc5c7fc5ef35ed5a797038422f5ca9 = $(`<div id="html_33bc5c7fc5ef35ed5a797038422f5ca9" style="width: 100.0%; height: 100.0%;"><b>EB rank 44</b> (segment)<br>I-83 S, Harrisburg<br>observed 18.5/yr, expected 0.9/yr<br>EB 13.5/yr, weighted excess 17.9<br>2020-21 accidents: 16</div>`)[0];
+                popup_21bfbe07e89eaa25bf145aaaf6431618.setContent(html_33bc5c7fc5ef35ed5a797038422f5ca9);
+            
+        
+
+        circle_marker_dca92726aa597b2e1e1f2a4b88fcf985.bindPopup(popup_21bfbe07e89eaa25bf145aaaf6431618)
+        ;
+
+        
+    
+    
+            circle_marker_dca92726aa597b2e1e1f2a4b88fcf985.bindTooltip(
+                `<div>
+                     #44 I-83 S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bff0bb208f1ee880c564f04ec0448a03 = L.circleMarker(
+                [40.254227, -76.826813],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_945e4982693700624537cb756e7c15ca = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_57d1ecc86c23ef6209652dc832118817 = $(`<div id="html_57d1ecc86c23ef6209652dc832118817" style="width: 100.0%; height: 100.0%;"><b>EB rank 45</b> (segment)<br>I-83 N, Harrisburg<br>observed 19.2/yr, expected 1.0/yr<br>EB 14.2/yr, weighted excess 17.8<br>2020-21 accidents: 39</div>`)[0];
+                popup_945e4982693700624537cb756e7c15ca.setContent(html_57d1ecc86c23ef6209652dc832118817);
+            
+        
+
+        circle_marker_bff0bb208f1ee880c564f04ec0448a03.bindPopup(popup_945e4982693700624537cb756e7c15ca)
+        ;
+
+        
+    
+    
+            circle_marker_bff0bb208f1ee880c564f04ec0448a03.bindTooltip(
+                `<div>
+                     #45 I-83 N
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_03e4a6289148461d1dd85da499c62c2a = L.circleMarker(
+                [39.870754, -75.32482900000002],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_64fb0d9ee42e4b0abaefbdbccefc4c9a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_999a9169ee935cb196a16032a456513b = $(`<div id="html_999a9169ee935cb196a16032a456513b" style="width: 100.0%; height: 100.0%;"><b>EB rank 46</b> (segment)<br>I-95 S, Ridley Park<br>observed 17.5/yr, expected 1.6/yr<br>EB 14.5/yr, weighted excess 17.8<br>2020-21 accidents: 69</div>`)[0];
+                popup_64fb0d9ee42e4b0abaefbdbccefc4c9a.setContent(html_999a9169ee935cb196a16032a456513b);
+            
+        
+
+        circle_marker_03e4a6289148461d1dd85da499c62c2a.bindPopup(popup_64fb0d9ee42e4b0abaefbdbccefc4c9a)
+        ;
+
+        
+    
+    
+            circle_marker_03e4a6289148461d1dd85da499c62c2a.bindTooltip(
+                `<div>
+                     #46 I-95 S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_28a270d6633ffb6e9ef6ea81d3a52e37 = L.circleMarker(
+                [40.241276, -75.242897],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_3e91203f24b31c35fc549849221baf34 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2c05a792264fe1cae925ba274dcd0c48 = $(`<div id="html_2c05a792264fe1cae925ba274dcd0c48" style="width: 100.0%; height: 100.0%;"><b>EB rank 47</b> (intersection)<br>N Wales Rd, Montgomeryville<br>observed 29.0/yr, expected 2.2/yr<br>EB 25.1/yr, weighted excess 17.7<br>2020-21 accidents: 26<br><i>flag: unstable reporting</i></div>`)[0];
+                popup_3e91203f24b31c35fc549849221baf34.setContent(html_2c05a792264fe1cae925ba274dcd0c48);
+            
+        
+
+        circle_marker_28a270d6633ffb6e9ef6ea81d3a52e37.bindPopup(popup_3e91203f24b31c35fc549849221baf34)
+        ;
+
+        
+    
+    
+            circle_marker_28a270d6633ffb6e9ef6ea81d3a52e37.bindTooltip(
+                `<div>
+                     #47 N Wales Rd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9b7a4d514b957efc758b67dba6ac594b = L.circleMarker(
+                [39.964058, -75.184433],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_646cbb706e5b29f9917f2ff9d5e8b1c1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_06c781ac2ee7e7429537416afbf5b588 = $(`<div id="html_06c781ac2ee7e7429537416afbf5b588" style="width: 100.0%; height: 100.0%;"><b>EB rank 48</b> (intersection)<br>Spring Garden St, Philadelphia<br>observed 17.0/yr, expected 2.4/yr<br>EB 15.0/yr, weighted excess 17.5<br>2020-21 accidents: 22<br><i>flag: unstable reporting</i></div>`)[0];
+                popup_646cbb706e5b29f9917f2ff9d5e8b1c1.setContent(html_06c781ac2ee7e7429537416afbf5b588);
+            
+        
+
+        circle_marker_9b7a4d514b957efc758b67dba6ac594b.bindPopup(popup_646cbb706e5b29f9917f2ff9d5e8b1c1)
+        ;
+
+        
+    
+    
+            circle_marker_9b7a4d514b957efc758b67dba6ac594b.bindTooltip(
+                `<div>
+                     #48 Spring Garden St
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8ab005f50910129494c908c84a8f2b2d = L.circleMarker(
+                [40.004417, -75.195686],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_b93da517ba11ff141b19f42316b68de5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1bf01cf8a93d68a325253f9be4798977 = $(`<div id="html_1bf01cf8a93d68a325253f9be4798977" style="width: 100.0%; height: 100.0%;"><b>EB rank 49</b> (segment)<br>I-76 E, Philadelphia<br>observed 19.2/yr, expected 2.5/yr<br>EB 17.1/yr, weighted excess 17.4<br>2020-21 accidents: 41<br><i>flag: unstable reporting</i></div>`)[0];
+                popup_b93da517ba11ff141b19f42316b68de5.setContent(html_1bf01cf8a93d68a325253f9be4798977);
+            
+        
+
+        circle_marker_8ab005f50910129494c908c84a8f2b2d.bindPopup(popup_b93da517ba11ff141b19f42316b68de5)
+        ;
+
+        
+    
+    
+            circle_marker_8ab005f50910129494c908c84a8f2b2d.bindTooltip(
+                `<div>
+                     #49 I-76 E
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c635ed20fbe53cf999a7161d7d3d0815 = L.circleMarker(
+                [40.068192, -75.668159],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+        var popup_5ab08bf356127e5a9213c05f8c8f420c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b230d04ca2179a1fb9e2414493065a7c = $(`<div id="html_b230d04ca2179a1fb9e2414493065a7c" style="width: 100.0%; height: 100.0%;"><b>EB rank 50</b> (segment)<br>I-76 W, Exton<br>observed 17.8/yr, expected 1.2/yr<br>EB 13.8/yr, weighted excess 17.4<br>2020-21 accidents: 47<br><i>flag: unstable reporting</i></div>`)[0];
+                popup_5ab08bf356127e5a9213c05f8c8f420c.setContent(html_b230d04ca2179a1fb9e2414493065a7c);
+            
+        
+
+        circle_marker_c635ed20fbe53cf999a7161d7d3d0815.bindPopup(popup_5ab08bf356127e5a9213c05f8c8f420c)
+        ;
+
+        
+    
+    
+            circle_marker_c635ed20fbe53cf999a7161d7d3d0815.bindTooltip(
+                `<div>
+                     #50 I-76 W
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2770c6084ad3b3a4ce4a54d08a599629 = L.circleMarker(
+                [40.099602, -75.30242199999998],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f47230", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+            circle_marker_2770c6084ad3b3a4ce4a54d08a599629.bindTooltip(
+                `<div>
+                     Raw-count top 50 only: W Ridge Pike
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9819b635f71966f6411504e36f8420b6 = L.circleMarker(
+                [40.643112, -75.431969],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f47230", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+            circle_marker_9819b635f71966f6411504e36f8420b6.bindTooltip(
+                `<div>
+                     Raw-count top 50 only: Airport Rd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1e9277fb83222d4d550e781fa74b7a62 = L.circleMarker(
+                [40.206249, -75.224731],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f47230", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+            circle_marker_1e9277fb83222d4d550e781fa74b7a62.bindTooltip(
+                `<div>
+                     Raw-count top 50 only: W Welsh Rd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9814cd1e4f2c8b3454105cf4b8dc5d67 = L.circleMarker(
+                [40.683128, -75.28850600000001],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f47230", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+            circle_marker_9814cd1e4f2c8b3454105cf4b8dc5d67.bindTooltip(
+                `<div>
+                     Raw-count top 50 only: US-22 E
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0918743d758a335ab32fc31acc6692d2 = L.circleMarker(
+                [40.112732, -75.420761],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f47230", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+            circle_marker_0918743d758a335ab32fc31acc6692d2.bindTooltip(
+                `<div>
+                     Raw-count top 50 only: US-422 E
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_587e5dbd0e826b2f87fe52afefb79bc1 = L.circleMarker(
+                [40.134266, -75.447334],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f47230", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+            circle_marker_587e5dbd0e826b2f87fe52afefb79bc1.bindTooltip(
+                `<div>
+                     Raw-count top 50 only: US-422 E
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ab92d678907c6a12904236ed79faa30f = L.circleMarker(
+                [40.100796, -75.418648],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f47230", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+            circle_marker_ab92d678907c6a12904236ed79faa30f.bindTooltip(
+                `<div>
+                     Raw-count top 50 only: Pottstown Expy E
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_422a8af068a554b2f34d0e8b6cf13302 = L.circleMarker(
+                [40.161396, -75.47995],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f47230", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+            circle_marker_422a8af068a554b2f34d0e8b6cf13302.bindTooltip(
+                `<div>
+                     Raw-count top 50 only: S Collegeville Rd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ea5f0d48ee2c1a46ae3f5b0022dbcd0b = L.circleMarker(
+                [40.278793, -76.81903100000002],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f47230", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+            circle_marker_ea5f0d48ee2c1a46ae3f5b0022dbcd0b.bindTooltip(
+                `<div>
+                     Raw-count top 50 only: Union Deposit Rd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_77fd5b097a2c97d42d2a42209e7f5503 = L.circleMarker(
+                [40.008434, -75.19046800000002],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f47230", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+            circle_marker_77fd5b097a2c97d42d2a42209e7f5503.bindTooltip(
+                `<div>
+                     Raw-count top 50 only: US-1 N
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1d6107169de02f7f86b1b1f51eb12144 = L.circleMarker(
+                [40.626625, -75.482712],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f47230", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_253ab5096a69236fcf2e646151c2abb7);
+        
+    
+            circle_marker_1d6107169de02f7f86b1b1f51eb12144.bindTooltip(
+                `<div>
+                     Raw-count top 50 only: US-22 W
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>

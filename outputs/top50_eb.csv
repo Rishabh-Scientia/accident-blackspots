@@ -1,0 +1,51 @@
+rank,site_id,site_type,Street,city,county,road_class,n_train,expected_per_year,observed_per_year,eb_per_year,excess_per_year,severity_factor,weighted_excess,rank_raw,unstable_reporting,lat,lng
+1,S000000,intersection,I-376 E,Pittsburgh,Allegheny,interstate,254.0,2.555,63.5,55.753,53.198,1.471,78.239,1.0,False,40.427,-79.892
+2,S014085,segment,Schuylkill Expy W,Conshohocken,Montgomery,interstate,228.0,2.294,57.0,49.365,47.071,1.422,66.957,2.0,False,40.065,-75.322
+3,S000003,intersection,I-95 S,Philadelphia,Philadelphia,interstate,213.0,5.631,53.25,50.299,44.668,1.442,64.43,3.0,False,39.982,-75.101
+4,S015291,segment,I-95 N,Philadelphia,Philadelphia,interstate,207.0,2.52,51.75,45.417,42.897,1.434,61.534,4.0,False,40.047,-75.0
+5,S000035,intersection,I-376 E,Pittsburgh,Allegheny,interstate,165.0,3.327,41.25,37.437,34.109,1.576,53.755,6.0,False,40.429,-79.931
+6,S000001,intersection,I-76 E,Bala Cynwyd,Montgomery,interstate,167.0,6.697,41.75,39.905,33.209,1.412,46.879,5.0,False,40.025,-75.229
+7,S000002,intersection,Greentree Rd,Pittsburgh,Allegheny,local,164.0,1.139,41.0,31.186,30.047,1.424,42.776,7.0,False,40.421,-80.046
+8,S003089,intersection,The Officers O'Hanlon and Lorenzo Memorial Hwy,Philadelphia,Philadelphia,major_local,131.0,3.522,32.75,29.957,26.436,1.4,37.004,8.0,True,40.023,-75.035
+9,S000004,intersection,I-95 S,Philadelphia,Philadelphia,local,130.0,1.996,32.5,27.709,25.712,1.394,35.836,9.0,False,39.899,-75.175
+10,S000005,intersection,I-76 E,Philadelphia,Philadelphia,interstate,124.0,5.066,31.0,29.226,24.16,1.447,34.962,11.0,False,39.948,-75.188
+11,S015295,segment,I-95 N,Woodlyn,Delaware,interstate,126.0,1.609,31.5,25.887,24.278,1.425,34.597,10.0,False,39.867,-75.344
+12,S000011,intersection,N 22nd St,Philadelphia,Philadelphia,local,118.0,2.328,29.5,25.756,23.428,1.428,33.447,16.0,False,39.96,-75.175
+13,S024706,segment,US-30 E,Philadelphia,Philadelphia,us_route,116.0,2.476,29.0,25.536,23.059,1.445,33.324,19.0,True,39.96,-75.18
+14,S000008,intersection,Schuylkill Expy W,Philadelphia,Philadelphia,interstate,124.0,7.347,31.0,29.86,22.513,1.441,32.451,12.0,False,39.987,-75.208
+15,S001865,intersection,I-76 E,Philadelphia,Philadelphia,local,108.0,2.211,27.0,23.43,21.219,1.456,30.894,22.0,True,39.975,-75.195
+16,S015297,segment,I-95 N,Chester,Delaware,interstate,113.0,1.609,28.25,23.248,21.638,1.426,30.847,20.0,False,39.847,-75.388
+17,S000018,intersection,US-30 E,Carnegie,Allegheny,us_route,107.0,2.669,26.75,23.804,21.135,1.357,28.677,24.0,False,40.413,-80.079
+18,S015293,segment,I-95 N,Bensalem,Bucks,interstate,109.0,1.384,27.25,21.77,20.386,1.404,28.629,21.0,False,40.071,-74.96
+19,S014086,segment,I-76 E,Conshohocken,Montgomery,interstate,99.0,2.294,24.75,21.616,19.322,1.426,27.548,31.0,False,40.067,-75.313
+20,S007976,segment,Aramingo Ave,Philadelphia,Philadelphia,local,118.0,0.818,29.5,20.535,19.717,1.374,27.083,17.0,True,39.972,-75.123
+21,S000234,intersection,I-76 E,Philadelphia,Philadelphia,interstate,101.0,6.397,25.25,24.214,17.817,1.406,25.047,28.0,False,39.944,-75.193
+22,S005465,intersection,I-79 N,Carnegie,Allegheny,interstate,94.0,3.378,23.5,21.504,18.126,1.371,24.849,34.0,False,40.424,-80.106
+23,S003576,intersection,Callowhill St,Philadelphia,Philadelphia,interstate,97.0,6.876,24.25,23.358,16.482,1.425,23.482,32.0,True,39.957,-75.142
+24,S015299,segment,I-95 N,Bristol,Bucks,interstate,86.0,1.384,21.5,17.239,15.854,1.467,23.26,39.0,True,40.111,-74.891
+25,S014093,segment,I-76 W,King of Prussia,Montgomery,interstate,79.0,2.294,19.75,17.314,15.02,1.493,22.419,49.0,False,40.091,-75.409
+26,S013952,segment,I-70 E,Bedford,Bedford,interstate,87.0,0.968,21.75,15.979,15.011,1.491,22.386,38.0,False,40.05,-78.515
+27,S000013,intersection,Street Rd,Bensalem,Bucks,local,85.0,1.318,21.25,16.862,15.544,1.41,21.91,40.0,False,40.083,-74.935
+28,S000372,intersection,E Market St,York,York,local,95.0,1.553,23.75,19.46,17.907,1.187,21.262,33.0,False,39.973,-76.693
+29,S015112,segment,I-83 N,Lemoyne,Cumberland,interstate,108.0,0.968,27.0,19.771,18.804,1.129,21.232,23.0,False,40.238,-76.894
+30,S013792,segment,I-476 N,Harleysville,Montgomery,interstate,78.0,2.294,19.5,17.099,14.805,1.395,20.652,51.0,False,40.252,-75.346
+31,S000017,intersection,Wanamaker Ave,Essington,Delaware,local,85.0,1.108,21.25,16.187,15.079,1.36,20.512,42.0,False,39.871,-75.301
+32,S000019,intersection,Bridge St,Philadelphia,Philadelphia,local,78.0,1.65,19.5,16.215,14.566,1.404,20.448,50.0,True,40.009,-75.069
+33,S000015,intersection,Fort Pitt Tunnels,Pittsburgh,Allegheny,local,92.0,0.836,23.0,16.177,15.34,1.293,19.829,35.0,False,40.431,-80.027
+34,S001183,intersection,Schuylkill Expy W,King of Prussia,Montgomery,interstate,92.0,6.306,23.0,22.07,15.764,1.247,19.656,36.0,True,40.084,-75.395
+35,S000012,intersection,US-22 E,Whitehall,Lehigh,us_route,105.0,2.074,26.25,22.573,20.499,0.945,19.374,26.0,False,40.631,-75.47
+36,S025940,segment,Walt Whitman Brg,Philadelphia,Philadelphia,local,80.0,0.818,20.0,14.004,13.186,1.44,18.992,46.0,True,39.909,-75.149
+37,S000622,intersection,Jonestown Rd,Harrisburg,Dauphin,interstate,73.0,2.743,18.25,16.398,13.655,1.39,18.976,57.0,False,40.297,-76.825
+38,S018810,segment,NE Extension Penn Tpke N,Quakertown,Bucks,interstate,69.0,1.384,17.25,13.889,12.505,1.505,18.816,71.0,True,40.439,-75.427
+39,S000997,intersection,US-11 N,Camp Hill,Cumberland,us_route,120.0,2.616,30.0,26.59,23.974,0.779,18.665,15.0,False,40.232,-76.932
+40,S013793,segment,I-476 N,Quakertown,Bucks,interstate,71.0,1.384,17.75,14.283,12.899,1.436,18.522,63.0,True,40.438,-75.426
+41,S000006,intersection,W Dekalb Pike,King Of Prussia,Montgomery,major_local,121.0,2.288,30.25,26.339,24.051,0.755,18.153,14.0,False,40.095,-75.363
+42,S000029,intersection,I-676 W,Philadelphia,Philadelphia,local,70.0,1.731,17.5,14.71,12.979,1.386,17.992,67.0,False,39.958,-75.165
+43,S014089,segment,Schuylkill Expy W,Bala Cynwyd,Montgomery,interstate,79.0,2.294,19.75,17.314,15.02,1.194,17.929,48.0,True,40.011,-75.208
+44,S015114,segment,I-83 S,Harrisburg,Dauphin,interstate,74.0,0.941,18.5,13.526,12.585,1.419,17.856,55.0,False,40.251,-76.872
+45,S015113,segment,I-83 N,Harrisburg,Dauphin,interstate,77.0,0.968,19.25,14.173,13.206,1.349,17.813,53.0,False,40.254,-76.827
+46,S015300,segment,I-95 S,Ridley Park,Delaware,interstate,70.0,1.609,17.5,14.516,12.907,1.376,17.764,69.0,False,39.871,-75.325
+47,S000007,intersection,N Wales Rd,Montgomeryville,Montgomery,local,116.0,2.186,29.0,25.1,22.914,0.774,17.73,18.0,True,40.241,-75.243
+48,S000033,intersection,Spring Garden St,Philadelphia,Philadelphia,local,68.0,2.393,17.0,15.034,12.642,1.384,17.492,74.0,True,39.964,-75.184
+49,S014090,segment,I-76 E,Philadelphia,Philadelphia,interstate,77.0,2.52,19.25,17.098,14.578,1.196,17.432,52.0,True,40.004,-75.196
+50,S014095,segment,I-76 W,Exton,Chester,interstate,71.0,1.191,17.75,13.81,12.619,1.378,17.384,64.0,True,40.068,-75.668

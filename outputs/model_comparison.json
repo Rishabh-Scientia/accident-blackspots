@@ -1,0 +1,13 @@
+{
+  "n_sites": 25965,
+  "poisson_loglik": -90067.82937875397,
+  "poisson_aic": 180177.65875750795,
+  "negbin_loglik": -56878.03864262871,
+  "negbin_aic": 113800.07728525742,
+  "negbin_alpha": 0.6720083477669566,
+  "lr_statistic": 66379.58147225053,
+  "lr_p_value": 0.0,
+  "poisson_pearson_dispersion": 10.190253985429397,
+  "zero_truncated_nb_alpha": 1255.0809868673964,
+  "zero_truncated_nb_converged": false
+}

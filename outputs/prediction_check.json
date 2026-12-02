@@ -1,0 +1,9 @@
+{
+  "volume_scale_factor": 1.4038489172847557,
+  "raw_count_spearman": 0.4633612896499525,
+  "raw_count_mae": 1.1918893284570886,
+  "raw_count_mae_top1pct": 11.430526953298529,
+  "eb_estimate_spearman": 0.484640483869847,
+  "eb_estimate_mae": 1.1800265854851084,
+  "eb_estimate_mae_top1pct": 9.373922234612222
+}

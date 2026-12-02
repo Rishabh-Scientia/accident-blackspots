@@ -1,0 +1,19 @@
+list,top_n,accidents_2016_17,accidents_2018_19,future_vs_past
+EB excess (ours),20,1450,1463,1.009
+EB total,20,1477,1315,0.89
+Raw count 2016-17,20,1503,1378,0.917
+Raw count 2017 only,20,1493,1443,0.967
+"EB excess, no severity",20,1494,1372,0.918
+Raw count 2016-17 x severity,20,1423,1461,1.027
+EB excess (ours),50,2823,2591,0.918
+EB total,50,2938,2286,0.778
+Raw count 2016-17,50,2981,2292,0.769
+Raw count 2017 only,50,2905,2471,0.851
+"EB excess, no severity",50,2967,2274,0.766
+Raw count 2016-17 x severity,50,2797,2619,0.936
+EB excess (ours),100,4706,3900,0.829
+EB total,100,4852,3646,0.751
+Raw count 2016-17,100,4889,3684,0.754
+Raw count 2017 only,100,4781,3686,0.771
+"EB excess, no severity",100,4864,3664,0.753
+Raw count 2016-17 x severity,100,4538,3973,0.875

@@ -1,0 +1,17 @@
+data/*.zip
+data/*.csv
+__pycache__/
+.ipynb_checkpoints/
+venv/
+.venv/
+.env
+kaggle.json
+access_token
+.DS_Store
+archive/
+# intermediate files rebuilt by run_all.py (only accidents_state.parquet is kept)
+data/sites.parquet
+data/sites_modelled.parquet
+data/sites_ranked.parquet
+data/accidents_with_sites.parquet
+data/alpha.json
